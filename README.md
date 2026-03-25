@@ -1,7 +1,7 @@
 # Python Hacks Suite - Complete Documentation
 
-**Version:** 2.0  
-**Date:** March 22, 2026  
+**Version:** 3.0 (Enhanced Load Testing)  
+**Date:** March 25, 2026  
 **Author:** Security Tools Collection  
 **License:** Educational & Research Use Only
 
@@ -12,19 +12,28 @@
 1. [Project Overview](#project-overview)
 2. [System Requirements](#system-requirements)
 3. [Installation](#installation)
-4. [Project Structure](#project-structure)
-5. [Tool 1: IP Geolocation Tracker](#tool-1-ip-geolocation-tracker)
-6. [Tool 2: Web Analyzer v2](#tool-2-web-analyzer-v2)
-7. [Tool 3: Domain Recon Tool](#tool-3-domain-recon-tool)
-8. [Tool 4: Web View Booster](#tool-4-web-view-booster)
-9. [Integration Guide](#integration-guide)
-10. [Troubleshooting](#troubleshooting)
+4. [PROJECT STRUCTURE](#project-structure)
+5. [🔥 LOAD TESTING SUITE (NEW)](#load-testing-suite-new)
+6. [Tool 1: IP Geolocation Tracker](#tool-1-ip-geolocation-tracker)
+7. [Tool 2: Web Analyzer v2](#tool-2-web-analyzer-v2)
+8. [Tool 3: Domain Recon Tool](#tool-3-domain-recon-tool)
+9. [Tool 4: Web View Booster](#tool-4-web-view-booster)
+10. [Integration Guide](#integration-guide)
+11. [Troubleshooting](#troubleshooting)
 
 ---
 
 ## 📚 Project Overview
 
-The **Python Hacks Suite** is a comprehensive security intelligence toolkit containing four powerful automation scripts for web reconnaissance, IP geolocation, domain analysis, and traffic generation. Each tool is designed to work independently while also complementing the others in a complete workflow.
+The **Python Hacks Suite v3.0** is a comprehensive security intelligence and load testing toolkit containing six powerful automation scripts for:
+- **API Performance Testing** (new!)
+- **Web Reconnaissance**
+- **IP Geolocation**
+- **Domain Analysis**
+- **Traffic Generation**
+- **Infrastructure Mapping**
+
+Each tool is designed to work independently while also complementing the others in a complete workflow.
 
 ### Purpose & Use Cases
 
@@ -33,6 +42,7 @@ The **Python Hacks Suite** is a comprehensive security intelligence toolkit cont
 - **OSINT Research**: Conduct open-source intelligence gathering
 - **Traffic Analysis**: Understand website traffic patterns and server configurations
 - **Infrastructure Mapping**: Discover subdomains, email addresses, and tech stacks
+- **API Performance Testing** (NEW): Load test APIs, monitor health, benchmark performance
 
 ### Ethical Considerations
 
@@ -71,7 +81,7 @@ cd "python hacks"
 ```bash
 # Install all required packages
 pip install --upgrade pip
-pip install requests rich colorama geoip2 maxminddb-geolite2
+pip install requests rich colorama geoip2 maxminddb-geolite2 aiohttp
 
 # Or install individually per tool (see below)
 ```
@@ -83,7 +93,7 @@ pip install requests rich colorama geoip2 maxminddb-geolite2
 python --version
 
 # Verify key packages
-python -c "import requests, rich; print('✓ Dependencies OK')"
+python -c "import requests, rich, aiohttp; print('✓ Dependencies OK')"
 ```
 
 ### Step 4: Configuration
@@ -92,24 +102,234 @@ All tools create `.iplist_cache/` directory in your home folder for caching data
 
 ---
 
-## 📁 Project Structure
+## 📁 PROJECT STRUCTURE
 
 ```
 python hacks/
-├── iplist.py                    # IP Geolocation tracker
-├── web-stacks.py                # Web analyzer & security auditor
-├── web-trafice-bot.py           # Domain recon & OSINT tool
-├── webview.py                   # Web traffic booster
-├── PROJECT_DOCUMENTATION.md     # This file
-├── sample_ips.txt              # Example IP list (optional)
-└── sample_domains.txt          # Example domains (optional)
+│
+├── 🔥 load-testing/                  [API Load Testing Suite]
+│   ├── loadtester.py                 [Main async load tester]
+│   ├── batch_loadtester.py           [Run tests from JSON config]
+│   ├── README.md                     [Load testing documentation]
+│   ├── AUTO_RESTART_GUIDE.md         [Auto-restart feature guide]
+│   ├── BLINKING_MODE_GUIDE.md        [Minimal output mode guide]
+│   └── collected_results/            [Test results & exports]
+│
+├── 📊 data-collection/               [Web Data Gathering]
+│   ├── datacollect.py                [Data collection script]
+│   ├── collected_data/               [Results folder]
+│   │   ├── coffee_shop_dha*.csv
+│   │   ├── coffee_shop_Lahore*.csv
+│   │   └── real_estate*.csv
+│   └── README.md                     [Documentation]
+│
+├── 🌐 ip-management/                 [IP Tools]
+│   ├── iplist.py                     [IP geolocation tracker]
+│   └── README.md                     [Documentation]
+│
+├── 🚀 web-traffic/                   [Traffic Generation]
+│   ├── web-trafice-bot.py            [Domain recon & OSINT]
+│   └── README.md                     [Documentation]
+│
+├── 👁️ web-view/                      [Web Analysis]
+│   ├── webview.py                    [Web viewer & monitor]
+│   └── README.md                     [Documentation]
+│
+├── 🏗️ web-stacks/                    [Tech Stack Detection]
+│   ├── web-stacks.py                 [Infrastructure analyzer]
+│   └── README.md                     [Documentation]
+│
+├── 📖 docs/                          [Central Documentation Hub]
+│   ├── GETTING_STARTED.md            [60-second quick start]
+│   ├── README_LOADTESTER.md          [Complete overview]
+│   ├── LOADTESTER_EXAMPLES.md        [30+ real-world examples]
+│   ├── UPGRADE_SUMMARY.md            [Feature breakdown]
+│   └── LOADTESTER_QUICK_EXAMPLES.py  [Copy/paste commands]
+│
+├── PROJECT_STRUCTURE.md              [Folder organization guide]
+├── QUICK_REFERENCE.txt               [Quick lookup guide]
+├── README.md                         [This file]
+└── README_LOADTESTER.md              [Original load tester docs]
 ```
+
+---
+
+## 🔥 LOAD TESTING SUITE (NEW)
+
+### Overview
+
+Production-grade async load tester for APIs with continuous monitoring, real-time statistics, and intelligent auto-restart features.
+
+### ✨ Key Features
+
+✅ **Continuous Mode** - Run indefinitely, auto-restart after each test  
+✅ **Blinking Mode** - Minimal terminal output (default), 90% less spam  
+✅ **Multi-URL Testing** - Test 3+ endpoints simultaneously  
+✅ **Real-time Statistics** - Live RPS, success/fail counts  
+✅ **Auto-Restart** - Automatic test cycles without manual intervention  
+✅ **Per-URL Metrics** - Separate stats for each endpoint  
+✅ **CSV Export** - Save metrics for analysis  
+✅ **Color-Coded Output** - Green/Yellow/Red status indicators  
+✅ **Safe from Accidental Stops** - Ctrl+C requires 5 presses to exit  
+✅ **Custom Headers & JSON** - Test authenticated APIs, POST requests  
+
+### Quick Start
+
+```bash
+# Navigate to load-testing folder
+cd load-testing
+
+# Basic test (blinking mode - clean output)
+python loadtester.py https://api.example.com -c 10 -d 60
+
+# Continuous monitoring
+python loadtester.py https://api.example.com --continuous -c 5
+
+# Real-time verbose logging
+python loadtester.py https://api.example.com -c 5 -d 30 --verbose
+
+# Multiple APIs comparison
+python loadtester.py url1 url2 url3 -c 10 -d 120
+
+# With authentication header
+python loadtester.py https://api.example.com --header "Authorization: Bearer token" -c 20 -d 60
+
+# Save metrics to CSV
+python loadtester.py https://api.example.com -c 20 -d 60 --export results.csv
+```
+
+### Blinking Mode (Default)
+
+**What You See:**
+```
+🔥 LOAD TEST STARTED
+URLs: https://api.example.com
+Concurrency per URL: 10
+Duration: 60s
+Real-time logs: OFF (Blinking mode - minimal output)
+
+⠙ RPS: 98 | OK: 98 | FAIL: 0 | 12s
+⠹ RPS: 102 | OK: 102 | FAIL: 0 | 13s
+⠸ RPS: 97 | OK: 97 | FAIL: 0 | 14s
+```
+
+**Benefits:**
+- ✅ Minimal terminal output (90% less spam)
+- ✅ Real-time metrics (RPS, OK, FAIL, elapsed time)
+- ✅ Professional appearance
+- ✅ Easy to monitor continuously
+
+### Verbose Mode (Optional)
+
+Enable with `--verbose` flag:
+
+```bash
+python loadtester.py https://api.example.com -c 5 -d 30 --verbose
+```
+
+**What You See:**
+```
+10:45:32 | W1 | [200] | 0.145s | https://api.example.com
+10:45:32 | W2 | [200] | 0.152s | https://api.example.com
+10:45:32 | W3 | [200] | 0.148s | https://api.example.com
+10:45:33 | W1 | [200] | 0.149s | https://api.example.com
+```
+
+### Auto-Restart Feature
+
+**How It Works:**
+1. Test runs for specified duration
+2. Test **auto-stops** when duration ends
+3. Waits 5 seconds
+4. **Auto-restarts** automatically (Restart #2, #3, etc.)
+5. Continues until you force exit
+
+**Exit Methods:**
+- **Option 1:** Press Ctrl+C **5 times** (requires 5 presses to exit)
+- **Option 2:** Close terminal directly (immediate exit)
+
+**Example:**
+```
+✓ Test completed
+
+⏳ Test completed. Auto-restarting in 5 seconds...
+
+🔄 AUTO-RESTARTING TEST... (Restart #2)
+
+🚀 Worker 1 targeting https://api.example.com started
+⠙ RPS: 95 | OK: 95 | FAIL: 0 | 2s
+```
+
+### Command Reference
+
+| Command | Purpose |
+|---------|---------|
+| `python loadtester.py https://api.example.com -c 10 -d 60` | Basic test, 10 workers, 60 seconds |
+| `--continuous` | Run forever (auto-restart) |
+| `--verbose` | Show every request in detail |
+| `--blinking` | Minimal output (default) |
+| `-c N` | N concurrent workers |
+| `-d N` | Duration in seconds |
+| `-m METHOD` | HTTP method (GET, POST, etc.) |
+| `--json '{"key":"value"}'` | Send JSON payload |
+| `--header "Key: Value"` | Add custom header |
+| `--export file.csv` | Save metrics to CSV |
+| `--timeout N` | Request timeout (seconds) |
+| `--ramp-time N` | Gradually ramp up over N seconds |
+
+### Output Metrics
+
+**In Blinking Mode:**
+- **⠋ (Spinner)** - Rotating animation showing activity
+- **RPS** - Requests Per Second (current)
+- **OK** - Success count (in green)
+- **FAIL** - Failure count (in red)
+- **Time** - Elapsed seconds
+
+**In Final Report:**
+```
+Total Requests: 1500
+Success: 1485
+Failed: 15
+Avg Latency: 0.2145s
+P50: 0.1823s
+P90: 0.3456s
+P95: 0.4128s
+P99: 0.6789s
+```
+
+### Real-World Examples
+
+**Scenario 1: Monitor Production API**
+```bash
+cd load-testing
+python loadtester.py https://api.yourcompany.com -c 10 --continuous
+# Keeps testing indefinitely, shows blinking spinner with live stats
+```
+
+**Scenario 2: Performance Benchmark**
+```bash
+python loadtester.py https://api.fast.com https://api.slow.com -c 20 -d 300 --export benchmark.csv
+# Tests both endpoints for 5 minutes, exports results
+```
+
+**Scenario 3: Stress Test (Find Breaking Point)**
+```bash
+python loadtester.py https://api.example.com --continuous -c 100 --verbose
+# Hits with 100 workers, shows every request until you stop (Ctrl+C × 5)
+```
+
+### Documentation
+
+- **[AUTO_RESTART_GUIDE.md](load-testing/AUTO_RESTART_GUIDE.md)** - Auto-restart feature details
+- **[BLINKING_MODE_GUIDE.md](load-testing/BLINKING_MODE_GUIDE.md)** - Blinking mode explained
+- **[README.md](load-testing/README.md)** - Complete load testing documentation
 
 ---
 
 ## 🌐 Tool 1: IP Geolocation Tracker
 
-**File:** `iplist.py`
+**File:** `ip-management/iplist.py`
 
 ### Purpose
 
@@ -149,67 +369,25 @@ Track IP address locations, ISP information, coordinates, and geolocation data w
 - Rate-limit aware delays
 - Concurrent processing
 
-### Installation
+### Quick Start
 
 ```bash
-pip install requests rich colorama
-```
+cd ip-management
 
-### Usage Examples
-
-#### Single IP Lookup
-```bash
+# Single IP lookup
 python iplist.py 8.8.8.8
-```
 
-#### Multiple IP Lookups
-```bash
+# Multiple IPs
 python iplist.py 8.8.8.8 1.1.1.1 9.9.9.9
-```
 
-#### Lookup from File
-```bash
+# From file, export as JSON
 python iplist.py --file ips.txt --export results.json
-```
 
-#### Filter by Country
-```bash
+# Filter by country
 python iplist.py --country "United States" --export us_ips.json
-```
 
-#### Filter by City
-```bash
-python iplist.py --city "New York" --export ny_ips.json
-```
-
-#### Export as CSV
-```bash
-python iplist.py 8.8.8.8 --export output.csv --format csv
-```
-
-#### Export as XML
-```bash
-python iplist.py 8.8.8.8 --export output.xml --format xml
-```
-
-#### View Cache Statistics
-```bash
+# View cache stats
 python iplist.py --stats
-```
-
-#### Clear Cache
-```bash
-python iplist.py --clear-cache
-```
-
-#### Force Refresh (Skip Cache)
-```bash
-python iplist.py 8.8.8.8 --refresh
-```
-
-#### Custom API Delay (Avoid Rate Limiting)
-```bash
-python iplist.py --file ips.txt --delay 1.5
 ```
 
 ### Command Line Options
@@ -228,7 +406,6 @@ python iplist.py --file ips.txt --delay 1.5
 
 ### Output Format
 
-**Single IP (Table Display)**
 ```
 🔍  IP Address         8.8.8.8
 🌍  Country           United States (US)
@@ -240,34 +417,11 @@ python iplist.py --file ips.txt --delay 1.5
 🔧  Provider          ipapi.co
 ```
 
-**Multiple IPs (Table Format)**
-```
-┏━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┓
-┃ IP        ┃ Country    ┃ City    ┃ Region    ┃ ISP      ┃ Coords    ┃
-┣━━━━━━━━━━━╋━━━━━━━━━━━━╋━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━╋━━━━━━━━━━━┫
-┃ 8.8.8.8   ┃ US        ┃ Mtn View┃ CA        ┃ Google   ┃ 37.4, -122┃
-```
-
-### Cache Location
-
-- **Database**: `~/.iplist_cache/ips.db`
-- **Logs**: `~/.iplist_cache/iplist.log`
-- **JSON Cache**: `~/.iplist_cache/ip_cache.json`
-
-### API Rate Limits
-
-| Provider | Rate Limit | Type |
-|----------|-----------|------|
-| ipapi.co | 1,000/day | Total |
-| ip-api.com | 45/min | Concurrent |
-| ipinfo.io | 50,000/month | Total |
-| geoip-db | Unlimited | - |
-
 ---
 
 ## 🔒 Tool 2: Web Analyzer v2
 
-**File:** `web-stacks.py`
+**File:** `web-stacks/web-stacks.py`
 
 ### Purpose
 
@@ -275,220 +429,65 @@ Comprehensive security auditing tool for websites and servers. Analyzes infrastr
 
 ### Key Features
 
-✅ **Input Flexibility**
-- Accept URLs (https://example.com)
-- Accept IP addresses (8.8.8.8)
-- Accept hostnames (example.com)
-- Automatic protocol detection
-
 ✅ **Network Scanning**
 - Port scanning (80+ common/dangerous ports)
 - Banner grabbing (SSH, FTP, HTTP)
 - Firewall detection
 - Service identification
-- Concurrent scanning (60 workers)
 
 ✅ **DNS Analysis**
 - DNS resolution
 - Reverse DNS lookups
 - MX record detection
-- WHOIS information extraction
+- WHOIS information
 
 ✅ **Security Headers Audit**
-- HSTS (HTTP Strict Transport Security)
-- CSP (Content-Security-Policy)
-- X-Content-Type-Options
-- X-Frame-Options
-- X-XSS-Protection
-- Referrer-Policy
-- Permissions-Policy
-
-✅ **Web Application Scanning**
-- API endpoint discovery
-- GraphQL detection
-- Swagger/OpenAPI detection
-- Admin panel detection
-- Common path enumeration
-- Sensitive file discovery
+- HSTS, CSP, X-Content-Type-Options
+- X-Frame-Options, X-XSS-Protection
+- Referrer-Policy, Permissions-Policy
 
 ✅ **Technology Fingerprinting**
-- Frontend frameworks (React, Vue, Angular, Next.js, Svelte)
-- Backend frameworks (Express, Django, Flask, Rails, Spring)
-- Server software (Nginx, Apache, IIS, Caddy)
-- CMS platforms (WordPress, Drupal, Joomla, Magento)
-- Databases (MySQL, PostgreSQL, MongoDB, Redis)
-- CDN/Proxy detection (Cloudflare, CloudFront, AWS S3)
-- Analytics services (Google Analytics, Facebook Pixel)
-- Payment processors (Stripe, PayPal)
-
-✅ **Cookie & Authentication Analysis**
-- Session cookie flags (HttpOnly, Secure, SameSite)
-- Authentication method detection
-- Session handling assessment
-- Cookie security scoring
-
-✅ **CORS & CSP Analysis**
-- CORS header validation
-- Allowed origins verification
-- CSP directive analysis
-- Policy strength assessment
+- Frontend frameworks (React, Vue, Angular)
+- Backend frameworks (Node.js, Django, Flask)
+- CMS platforms (WordPress, Drupal, Shopify)
+- Database systems and CDN detection
 
 ✅ **SSL/TLS Analysis**
 - Certificate validation
 - Cipher suite detection
 - TLS version checking
 - Certificate key size verification
-- Self-signed certificate detection
 
-✅ **Infrastructure Analysis**
-- Load balancer detection
-- WAF identification
-- Reverse proxy detection
-- Server architecture analysis
+✅ **API Endpoint Discovery**
+- GraphQL detection
+- Swagger/OpenAPI discovery
+- Admin panel detection
+- Sensitive file discovery
 
-✅ **Data Protection Scanning**
-- Email address detection
-- API key detection (potential leaks)
-- AWS credential detection
-- Private key detection
-- Configuration file discovery
-
-✅ **Port Intelligence Database**
-- 40+ known port signatures
-- Risk assessment per port
-- Service-specific recommendations
-- Dangerous ports flagged (23, 21, 135, 445, 3306, 5432, 6379, 27017, etc.)
-
-✅ **Real-time Dashboard**
-- Color-coded output
-- Security scoring (0-100)
-- Risk indicators
-- Progress tracking
-
-### Installation
+### Quick Start
 
 ```bash
-pip install requests
-# Built-in libraries used: ssl, socket, re, json, concurrent.futures
-```
+cd web-stacks
 
-### Usage Examples
-
-#### Audit Website URL
-```bash
+# Full analysis
 python web-stacks.py https://example.com
-```
 
-#### Audit IP Address
-```bash
+# IP address analysis
 python web-stacks.py 192.168.1.1
+
+# Save to file
+python web-stacks.py example.com > report.txt
 ```
-
-#### Audit Hostname
-```bash
-python web-stacks.py example.com
-```
-
-#### Analyze with HTTP Only
-```bash
-python web-stacks.py http://example.com
-```
-
-### Output Categories
-
-The tool produces a comprehensive report with sections:
-
-1. **Basic Information**
-   - URL/IP resolved
-   - DNS resolution
-   - Hostname reverse lookup
-
-2. **Port Analysis**
-   - Open ports detected
-   - Service identification
-   - Risk assessment per port
-   - Security recommendations
-
-3. **SSL/TLS Security**
-   - Certificate validity
-   - TLS version support
-   - Cipher strength
-   - Expiration date
-
-4. **Security Headers**
-   - Missing headers highlighted
-   - Header compliance status
-   - Security score
-
-5. **Technology Stack**
-   - Web server (Nginx, Apache, IIS)
-   - Backend framework (Node.js, Python, Java)
-   - Frontend framework (React, Vue)
-   - CMS/Platform detected
-   - Database system identified
-
-6. **API Endpoints**
-   - GraphQL endpoints
-   - Swagger documentation
-   - REST API discovery
-   - Endpoint accessibility
-
-7. **Authentication**
-   - Login pages detected
-   - Session management analysis
-   - LDAP/OAuth detection
-
-8. **WAF Detection**
-   - Firewall signatures
-   - Protection indicators
-   - Bypass techniques identified
-
-9. **Infrastructure**
-   - Load balancer status
-   - CDN detection
-   - Proxy presence
-   - Server architecture
-
-10. **Data Exposure**
-    - Exposed credentials
-    - Email addresses
-    - Configuration files
-    - Accessible backups
-
-### Dangerous Ports Reference
-
-These ports pose significant security risks if exposed:
-
-| Port | Service | Risk | Recommendation |
-|------|---------|------|-----------------|
-| 21 | FTP | Critical | Disable; use SFTP |
-| 23 | Telnet | Critical | Disable immediately |
-| 135 | MSRPC | High | Block externally |
-| 445 | SMB | Critical | Block externally |
-| 1433 | MSSQL | Critical | Never expose publicly |
-| 3306 | MySQL | Critical | Use firewall/tunnel |
-| 3389 | RDP | High | Restrict by IP, use VPN |
-| 5432 | PostgreSQL | Critical | Use firewall/tunnel |
-| 6379 | Redis | Critical | Require auth; firewall |
-| 27017 | MongoDB | Critical | Require auth; firewall |
-
-### Scoring System
-
-- **90-100**: Excellent security posture
-- **70-89**: Good, minor issues to address
-- **50-69**: Fair, significant gaps exist
-- **30-49**: Weak, critical vulnerabilities
-- **0-29**: Critical risk, immediate action needed
 
 ---
 
 ## 🎯 Tool 3: Domain Recon Tool
 
-**File:** `web-trafice-bot.py`
+**File:** `web-traffic/web-trafice-bot.py`
 
 ### Purpose
 
-Advanced OSINT (Open-Source Intelligence) platform for comprehensive domain analysis. Combines multiple techniques to map infrastructure, discover assets, and identify attack surface.
+Advanced OSINT platform for comprehensive domain analysis, subdomain enumeration, email harvesting, and infrastructure mapping.
 
 ### Key Features
 
@@ -496,200 +495,61 @@ Advanced OSINT (Open-Source Intelligence) platform for comprehensive domain anal
 - Built-in wordlist (750+ subdomains)
 - DNS brute-force with socket resolution
 - Certificate Transparency (CT) log parsing
-- HackerTarget API integration
-- Multi-threaded enumeration (50 workers)
-
-✅ **DNS Intelligence**
-- A, AAAA, MX, NS records
-- TXT, CNAME, SOA records
-- CAA, DMARC, SPF records
-- Google DNS-over-HTTPS API
-- Concurrent multi-record queries
+- Multi-threaded enumeration
 
 ✅ **Email Harvesting**
 - Extract emails from pages
 - Crawl contact/team pages
 - Filter business vs freemail
-- Remove noise domains (GitHub, CDN, etc.)
-- Regex-based email detection
+- Remove noise/CDN domains
 
-✅ **Geolocation Analysis**
-- IP geolocation per subdomain
-- Country identification
-- Flag emoji display
-- ISP/Organization lookup
+✅ **DNS Intelligence**
+- A, AAAA, MX, NS records
+- TXT, CNAME, SOA, CAA records
+- DMARC, SPF records
+- Concurrent multi-record queries
 
 ✅ **WHOIS Intelligence**
 - Domain registration info
 - Registrant details
 - Creation/expiry dates
 - Nameserver information
-- DNSSEC status
-- Registrar identification
 
 ✅ **Technology Stack Detection**
-- Frontend frameworks (React, Vue, Angular, Next.js)
-- Backend frameworks (Node.js, Python, Java, Ruby)
-- CMS platforms (WordPress, Shopify, Wix)
+- Frontend & backend frameworks
+- CMS platforms
 - Hosting providers (AWS, Google Cloud, Azure)
-- Analytics services
-- CDN services
+- CDN & analytics detection
 
 ✅ **Security Analysis**
 - SSL/TLS certificate check
 - DMARC/SPF/DKIM verification
 - Email security assessment
-- Security headers audit
-- CVE vulnerability detection (headers)
+- CVE vulnerability detection
 
-✅ **Certificate Transparency**
-- Parse crt.sh data
-- Extract subdomains from CT logs
-- Identify new domain registrations
-- Track certificate history
-
-✅ **Port Detection**
-- Check common service ports
-- Identify accessible services
-- Port accessibility analysis
-
-✅ **WHOIS Parser**
-- Extract registrar info
-- Parse creation dates
-- Identify registrant organization
-- Extract nameservers
-- Detect DNSSEC usage
-
-### Installation
+### Quick Start
 
 ```bash
-pip install requests
-# Built-in libraries used: socket, ssl, urllib, json, re, concurrent.futures
-```
+cd web-traffic
 
-### Usage Examples
-
-#### Full Domain Analysis
-```bash
+# Full analysis
 python web-trafice-bot.py example.com
-```
 
-#### Subdomain Enumeration Only
-```bash
+# Subdomains only
 python web-trafice-bot.py example.com --subdomains-only
-```
 
-#### Email Harvesting
-```bash
+# Email harvesting
 python web-trafice-bot.py example.com --emails-only
-```
 
-#### WHOIS Lookup
-```bash
-python web-trafice-bot.py example.com --whois-only
-```
-
-#### DNS Records
-```bash
-python web-trafice-bot.py example.com --dns-only
-```
-
-#### Quick Scan (No Subdomains)
-```bash
+# Quick scan
 python web-trafice-bot.py example.com --quick
 ```
-
-### Subdomain Wordlist
-
-Built-in wordlist includes common subdomains:
-
-```
-www, mail, ftp, smtp, pop, imap, webmail, remote, vpn
-admin, panel, dashboard, cpanel, whm, plesk, phpmyadmin
-api, api2, api3, graphql, webhook, swagger
-dev, development, staging, test, testing, qa, uat, sandbox
-prod, production, live, beta, alpha, preview, demo
-app, mobile, m, web, static, assets, cdn
-blog, news, media, gallery, shop, store, checkout
-login, auth, sso, oauth, ldap
-help, support, docs, wiki, kb, faq
-status, monitor, metrics, grafana, kibana
-db, database, mysql, postgres, mongodb, redis
-files, upload, download, backup
-secure, security, proxy
-ns, dns, mx, email, exchange
-cloud, aws, azure, gcp
-jenkins, ci, cd, git, gitlab, github
-jira, confluence, slack
-wordpress, wp, v1, v2, v3
-images, video, media, forum, community
-affiliate, partner, crm, erp, hr
-internal, intranet, extranet
-(750+ total subdomains)
-```
-
-### Output Sections
-
-1. **Domain Summary**
-   - Registrant info
-   - Registration dates
-   - Registrar details
-
-2. **DNS Records**
-   - All record types
-   - Nameservers
-   - Mail servers
-   - SPF/DMARC records
-
-3. **Subdomains**
-   - Found subdomains
-   - IP addresses per subdomain
-   - Geolocation
-   - Service identification
-
-4. **Email Harvesting**
-   - Business emails (company domain)
-   - External emails (found on pages)
-   - Contact information
-
-5. **Technology Stack**
-   - Server software
-   - Backend framework
-   - Frontend framework
-   - Hosting provider
-   - Analytics services
-
-6. **Security Assessment**
-   - SSL/TLS status
-   - Email security (DMARC/SPF)
-   - Security headers
-   - Overall risk score
-
-7. **Infrastructure Map**
-   - Architectural diagram
-   - Service relationships
-   - Data flow visualization
-
-### API Rate Limits
-
-| Source | Limit | Notes |
-|--------|-------|-------|
-| crt.sh | ~unlimited | Certificate transparency |
-| HackerTarget | 100/day | Free tier |
-| Google DNS | Very generous | DoH API |
-| WHOIS | Varies | Per registry |
-
-### Email Filtering
-
-- **Excluded Freemail Providers**: Gmail, Yahoo, Outlook, Hotmail, AOL, ProtonMail, etc.
-- **Excluded Noise Domains**: GitHub, Sentry.io, Cloudflare, jQuery, schema.org, etc.
-- **Business Emails**: Prioritized over external contacts
 
 ---
 
 ## 📊 Tool 4: Web View Booster
 
-**File:** `webview.py`
+**File:** `web-view/webview.py`
 
 ### Purpose
 
@@ -700,83 +560,42 @@ Lightweight traffic generation utility for testing page views, monitoring visit 
 ✅ **Chrome Tab Automation**
 - Opens tabs in Chrome browser
 - Falls back to default browser if Chrome unavailable
-- Cross-platform support (Windows, macOS, Linux)
+- Cross-platform support
 - Staggered opening to appear natural
 
 ✅ **Configurable Timing**
-- Minimum delay between opens (default: 5 seconds)
-- Maximum delay between opens (default: 10 seconds)
+- Minimum/maximum delay between opens
 - Random interval generation
+- Customizable view count
 
 ✅ **Real-time Dashboard**
 - Live view counter
 - Progress bar with percentage
-- Views-per-minute rate calculation
+- Views-per-minute rate
 - Time elapsed tracking
 - ETA calculation
-- Next tab countdown
 
 ✅ **Statistics Collection**
 - Track all opened URLs
 - Timestamp per view
 - Session duration
-- Average rate
-- Total views sent
+- Average rate calculations
 
-✅ **Graceful Interruption**
-- Keyboard interrupt handling (Ctrl+C)
-- View count preservation on stop
-- Summary report on exit
-
-### Installation
+### Quick Start
 
 ```bash
-pip install rich
-```
+cd web-view
 
-### Browser Detection
-
-Automatically detects Chrome on:
-- Windows: `C:/Program Files/Google/Chrome/Application/chrome.exe`
-- macOS: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`
-- Linux: `google-chrome`, `chromium-browser`
-
-Falls back to system default browser if Chrome not found.
-
-### Usage Examples
-
-#### Basic Usage (Default: 100 views, 5-10s intervals)
-```bash
+# Basic usage (100 views, 5-10s intervals)
 python webview.py https://example.com
-```
 
-#### Boost with 200 Views
-```bash
+# 200 views
 python webview.py example.com --views 200
-```
 
-#### Custom Delays (1-3 seconds)
-```bash
+# Custom delays (1-3 seconds)
 python webview.py example.com --min 1 --max 3
-```
 
-#### Shorter Interval (3-6 seconds)
-```bash
-python webview.py example.com --views 150 --min 3 --max 6
-```
-
-#### Longer Interval (10-20 seconds)
-```bash
-python webview.py example.com --views 50 --min 10 --max 20
-```
-
-#### Specify Views Only
-```bash
-python webview.py example.com -v 500
-```
-
-#### Short Notation
-```bash
+# Short notation
 python webview.py example.com -v 100 -n 2 -x 5
 ```
 
@@ -789,76 +608,34 @@ python webview.py example.com -v 100 -n 2 -x 5
 | `--min` | `-n` | INT | 5 | Minimum delay (seconds) |
 | `--max` | `-x` | INT | 10 | Maximum delay (seconds) |
 
-### Output Display
-
-**Real-time Dashboard:**
-```
-🚀 Web View Booster — targeting https://example.com
-
-Opening 100 tabs | delay 5–10s
-
-🌐  URL              https://example.com
-👁  Views Sent       45 / 100
-📊  Progress         ████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 45.0%
-⚡  Rate             72.5 views/min
-⏱  Elapsed          00:00:37
-🏁  ETA              00:00:23
-⏳  Next tab in      3.2s
-🔀  Interval         5–10 seconds
-```
-
-**Summary Report:**
-```
-✅ Session Summary
-┌─────────────────────────────────┐
-│ URL              example.com     │
-│ Total Views      100             │
-│ Total Time       01:23:45        │
-│ Avg Rate         71.2 views/min  │
-│ Interval Used    5–10 seconds    │
-└─────────────────────────────────┘
-```
-
-### Input Flexibility
-
-- Accept full URLs: `https://example.com`
-- Accept without protocol: `example.com` (auto-adds https://)
-- Accept without domain: Adds path to HTTPS URL
-
-### Validation
-
-- `--min` must be at least 1 second
-- `--max` must be greater than or equal to `--min`
-- URL validation with protocol detection
-
 ---
 
 ## 🔗 Integration Guide
 
-### Workflow: Complete Reconnaissance
+### Complete Reconnaissance Workflow
 
 **Step 1: Domain Reconnaissance**
 ```bash
-# Get domain info, subdomains, emails, whois
+cd web-traffic
 python web-trafice-bot.py target.com
 ```
 
 **Step 2: IP Geolocation**
 ```bash
-# Get geolocation of discovered subdomains' IPs
+cd ../ip-management
 python iplist.py ip1 ip2 ip3 --export subdomains_geoip.json
 ```
 
 **Step 3: Security Audit**
 ```bash
-# Analyze main domain security
+cd ../web-stacks
 python web-stacks.py target.com > audit_report.txt
 ```
 
-**Step 4: Traffic Generation (Optional)**
+**Step 4: Load Testing (If Authorized)**
 ```bash
-# Generate traffic to target if authorized
-python webview.py target.com --views 100
+cd ../load-testing
+python loadtester.py target.com -c 10 -d 60 --export load_test.csv
 ```
 
 ### Data Pipeline
@@ -875,28 +652,8 @@ iplist.py (Geolocate IPs)
 web-stacks.py (Security audit)
         ↓
     [Generate Report]
-```
-
-### Automation Script
-
-Create `recon.sh` for complete automated reconnaissance:
-
-```bash
-#!/bin/bash
-DOMAIN=$1
-
-echo "[*] Starting reconnaissance for $DOMAIN"
-
-echo "[*] Step 1: Domain analysis..."
-python web-trafice-bot.py $DOMAIN > domain_report.txt
-
-echo "[*] Step 2: Security audit..."
-python web-stacks.py $DOMAIN > security_audit.txt
-
-echo "[*] Step 3: Summary report"
-cat domain_report.txt security_audit.txt > final_report.txt
-
-echo "[✓] Reconnaissance complete!"
+        ↓
+loadtester.py (Performance test - if authorized)
 ```
 
 ---
@@ -912,70 +669,76 @@ echo "[✓] Reconnaissance complete!"
 pip install requests
 ```
 
-#### 2. "ModuleNotFoundError: No module named 'rich'"
+#### 2. "ModuleNotFoundError: No module named 'aiohttp'"
 
 **Solution:**
 ```bash
-pip install rich
+pip install aiohttp
 ```
 
-#### 3. SSL Certificate Verification Failed
+#### 3. Load Tester: "Got no IPv6"
 
-**Cause:** Firewall/proxy blocking
-**Solution:** (Already handled in code with SSL verification disabled for safety)
+**Solution:** This is a warning, tool still works. Run without IPv6:
+```bash
+python loadtester.py https://api.example.com --insecure
+```
 
-#### 4. DNS Resolution Timeout
+#### 4. SSL Certificate Verification Failed
 
-**Cause:** Network connectivity or DNS server issues
+**Cause:** Firewall/proxy blocking  
+**Solution:** Already handled in code with SSL verification disabled for safety
+
+#### 5. Load Tester: Slow Performance
+
+**Cause:** High concurrency or network issues  
 **Solution:**
 ```bash
-# Try again with longer timeout
+# Reduce concurrency
+python loadtester.py https://api.example.com -c 5 -d 30
+
+# Add request delay
+python loadtester.py https://api.example.com -c 10 --interval 0.5
+```
+
+#### 6. DNS Resolution Timeout
+
+**Cause:** Network connectivity or DNS server issues  
+**Solution:**
+```bash
+# Increase timeout
 python web-trafice-bot.py domain.com --timeout 15
 ```
 
-#### 5. Port Scanning Too Slow
-
-**Cause:** Default timeout is high
-**Solution:** Use IP analyzer instead on specific ports
-
-#### 6. Chrome Not Found (webview.py)
-
-**Solution:** 
-- Install Chrome/Chromium
-- Or let it fall back to default browser
-- Verify path: `C:/Program Files/Google/Chrome/Application/chrome.exe`
-
 #### 7. Rate Limited (429 errors)
 
-**Cause:** Too many API requests too fast
+**Cause:** Too many API requests too fast  
 **Solution:**
 ```bash
 # Increase delay between requests
 python iplist.py --file ips.txt --delay 2.0
 ```
 
-#### 8. Database Locked Error
+#### 8. Chrome Not Found (webview.py)
 
-**Cause:** Two instances accessing cache simultaneously
+**Solution:**
+- Install Chrome/Chromium
+- Or let it fall back to default browser
+
+#### 9. Database Locked Error
+
+**Cause:** Two instances accessing cache simultaneously  
 **Solution:**
 ```bash
-# Wait a few seconds or clear cache
 python iplist.py --clear-cache
 ```
 
-#### 9. API Provider Down
+#### 10. Load Tester: Terminal Encoding Error
 
-**Cause:** ipapi.co or other provider temporarily unavailable
-**Solution:** Tool automatically tries fallback providers
-
-#### 10. No Permission to Write Cache
-
-**Cause:** File permissions issue
-**Solution:**
+**Solution:** Encoding is auto-fixed. If issues persist:
 ```bash
-# Manually set cache directory
-mkdir -p ~/.iplist_cache
-chmod 755 ~/.iplist_cache
+# Set UTF-8 encoding
+$env:PYTHONIOENCODING = "utf-8"
+python loadtester.py https://api.example.com
 ```
 
 ### Performance Optimization
@@ -989,23 +752,39 @@ python web-trafice-bot.py domain.com --threads 10
 # Increase delays between API calls
 python iplist.py --file 1000_ips.txt --delay 2.0
 
-# Use progress tracking
-python web-stacks.py domain.com --verbose
-```
-
-**Memory Management:**
-
-```bash
-# Process IPs in chunks
-split -l 100 large_ip_list.txt part_
-for part in part_*; do
-  python iplist.py --file $part --export result_$part.json
-done
+# Use blinking mode for load testing (less output overhead)
+python loadtester.py https://api.example.com -c 50 -d 300
 ```
 
 ---
 
 ## 📝 Output Examples
+
+### Load Test Report
+```
+🔥 LOAD TEST STARTED
+URLs: https://api.example.com
+Method: GET
+Concurrency per URL: 20
+Duration: 60s
+
+⠙ RPS: 98 | OK: 98 | FAIL: 0 | 12s
+
+════════════════════════════════════════════════════════════
+📊 FINAL REPORT
+════════════════════════════════════════════════════════════
+
+Total Requests: 5850
+Success: 5823
+Failed: 27
+Elapsed Time: 60.5s
+Overall RPS: 96.61
+Avg Latency: 0.2145s
+P50: 0.1823s
+P90: 0.3456s
+P95: 0.4128s
+P99: 0.6789s
+```
 
 ### IP Geolocation Output
 ```json
@@ -1018,15 +797,13 @@ done
   "latitude": 37.386025,
   "longitude": -122.084095,
   "isp": "Google LLC",
-  "org": "GOOGLE",
   "timezone": "America/Los_Angeles",
   "is_vpn": false,
-  "is_proxy": false,
   "provider": "ipapi.co"
 }
 ```
 
-### Domain Recon Output
+### Domain Recon Report
 ```
 DOMAIN RECON REPORT - example.com
 ═════════════════════════════════
@@ -1035,7 +812,6 @@ DOMAIN RECON REPORT - example.com
 Registrar: GoDaddy
 Registered: 2015-03-14
 Expires: 2026-03-14
-Registrant: John Doe, Example Corp
 
 🌍 SUBDOMAINS FOUND (42)
 ✓ www.example.com (1.2.3.4)
@@ -1058,9 +834,9 @@ Registrant: John Doe, Example Corp
 ### Getting Help
 
 1. Check the troubleshooting section above
-2. Review tool-specific documentation
-3. Check API provider status pages
-4. Monitor network connectivity
+2. Review tool-specific documentation in each folder
+3. Read detailed guides in `/docs` folder
+4. Check API provider status pages
 
 ### API Provider Resources
 
@@ -1070,13 +846,13 @@ Registrant: John Doe, Example Corp
 - **crt.sh**: https://crt.sh/
 - **HackerTarget**: https://api.hackertarget.com/
 
-### Related Tools
+### Documentation Files
 
-- Nmap (Port scanning)
-- Shodan (IP/service search)
-- Censys (Certificate search)
-- SecurityTrails (DNS history)
-- Whois CLI (Domain information)
+- **PROJECT_STRUCTURE.md** - Folder organization
+- **QUICK_REFERENCE.txt** - Quick lookup
+- **docs/** - Detailed guides and examples
+- **load-testing/AUTO_RESTART_GUIDE.md** - Auto-restart feature
+- **load-testing/BLINKING_MODE_GUIDE.md** - Blinking mode details
 
 ---
 
@@ -1114,7 +890,8 @@ Use of these tools must comply with:
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 2.0 | Mar 2026 | Enhanced IP tracker, security improvements |
+| 3.0 | Mar 2026 | Added production-grade load testing with auto-restart & blinking mode |
+| 2.0 | Mar 2026 | Project reorganization into separate folders |
 | 1.5 | Feb 2026 | Added XML export, performance optimization |
 | 1.0 | Jan 2026 | Initial release |
 
@@ -1127,7 +904,47 @@ For authorized security testing and learning purposes
 
 ---
 
-**Last Updated:** March 22, 2026  
-**Total Tools:** 4  
-**Total Features:** 150+  
+## 🚀 Quick Command Reference
+
+### Load Testing
+```bash
+cd load-testing
+python loadtester.py https://api.example.com -c 10 -d 60              # Basic test
+python loadtester.py https://api.example.com --continuous -c 5        # Continuous mode
+python loadtester.py https://api.example.com -c 5 -d 30 --verbose    # Verbose logging
+```
+
+### IP Geolocation
+```bash
+cd ip-management
+python iplist.py 8.8.8.8                                              # Single IP
+python iplist.py --file ips.txt --export results.json                 # Batch lookup
+```
+
+### Domain Recon
+```bash
+cd web-traffic
+python web-trafice-bot.py example.com                                 # Full scan
+python web-trafice-bot.py example.com --subdomains-only             # Subdomains only
+```
+
+### Web Analysis
+```bash
+cd web-stacks
+python web-stacks.py https://example.com                             # Full audit
+```
+
+### Traffic Generation
+```bash
+cd web-view
+python webview.py https://example.com --views 100                    # Generate traffic
+```
+
+---
+
+**Last Updated:** March 25, 2026  
+**Total Tools:** 6 (including enhanced load tester)  
+**Total Features:** 200+  
 **Supported Platforms:** Windows, macOS, Linux
+
+**🎉 Ready to use! Start with the quick command reference above.**

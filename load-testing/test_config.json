@@ -1,0 +1,31 @@
+{
+  "tests": [
+    {
+      "name": "Real Estate API - Get All Properties",
+      "url": "https://api.madadgaar.com.pk/health",
+      "method": "GET",
+      "concurrency": 10,
+      "duration": 30,
+      "verbose": false,
+      "export": "results/madadgaar_all_properties.csv"
+    },
+    {
+      "name": "Real Estate API - Get Houses",
+      "url": "https://api.madadgaar.com.pk",
+      "method": "GET",
+      "concurrency": 10,
+      "duration": 30,
+      "verbose": false,
+      "export": "results/madadgaar_houses.csv"
+    },
+    {
+      "name": "Real Estate API - Get Apartments",
+      "url": "https://madadgaar.com.pk",
+      "method": "GET",
+      "concurrency": 10,
+      "duration": 30,
+      "verbose": false,
+      "export": "results/madadgaar_apartments.csv"
+    }
+  ]
+}

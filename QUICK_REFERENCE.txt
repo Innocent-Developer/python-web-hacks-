@@ -1,0 +1,94 @@
+📋 QUICK REFERENCE - What's In Each Folder?
+═══════════════════════════════════════════════════════════
+
+🔥 load-testing/
+  Purpose: Test APIs under load
+  Files: loadtester.py, batch_loadtester.py, README.md
+  Quick Start:
+    cd load-testing
+    python loadtester.py https://api.example.com --continuous -c 5
+  Docs: Read README.md in this folder
+
+📊 data-collection/
+  Purpose: Collect and process web data
+  Files: datacollect.py, collected_data/ (subdir), README.md
+  Quick Start:
+    cd data-collection
+    python datacollect.py
+  Results: Check collected_data/ for CSV/XLSX files
+
+🌐 ip-management/
+  Purpose: Manage IP addresses
+  Files: iplist.py, README.md
+  Quick Start:
+    cd ip-management
+    python iplist.py
+  Use For: IP validation, whitelisting, networking
+
+🚀 web-traffic/
+  Purpose: Generate simulated web traffic
+  Files: web-trafice-bot.py, README.md
+  Quick Start:
+    cd web-traffic
+    python web-trafice-bot.py
+  Use For: Load testing, bot simulation
+
+👁️ web-view/
+  Purpose: View and analyze web content
+  Files: webview.py, README.md
+  Quick Start:
+    cd web-view
+    python webview.py
+  Use For: Content extraction, rendering
+
+🏗️ web-stacks/
+  Purpose: Detect website technology stack
+  Files: web-stacks.py, README.md
+  Quick Start:
+    cd web-stacks
+    python web-stacks.py
+  Use For: Competitive analysis, research
+
+📖 docs/
+  Purpose: Comprehensive documentation
+  Files: 5 markdown files with guides and examples
+  Contains:
+    - GETTING_STARTED.md         (60-second start)
+    - README_LOADTESTER.md       (complete overview)
+    - LOADTESTER_EXAMPLES.md     (30+ examples)
+    - UPGRADE_SUMMARY.md         (features)
+    - LOADTESTER_QUICK_EXAMPLES.py (copy/paste)
+  Use: For detailed help and examples
+
+═══════════════════════════════════════════════════════════
+
+🎯 COMMON WORKFLOWS:
+
+1️⃣ Monitor an API continuously
+   cd load-testing
+   python loadtester.py https://api.example.com --continuous
+
+2️⃣ Collect website data
+   cd data-collection
+   python datacollect.py
+   # Results in collected_data/
+
+3️⃣ Load test with multiple endpoints
+   cd load-testing
+   python loadtester.py url1 url2 url3 -c 10 -d 60
+
+4️⃣ Get help for any tool
+   cd [folder]
+   python script.py -h
+   # Or read README.md
+
+═══════════════════════════════════════════════════════════
+
+💡 TIPS:
+- Each folder is independent (can work separately)
+- All READMEs have specific documentation
+- Detailed docs in /docs folder
+- Use --help flag for any Python script
+- Start with load-testing if you're new!
+
+═══════════════════════════════════════════════════════════
